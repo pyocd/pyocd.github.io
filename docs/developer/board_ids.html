@@ -130,6 +130,9 @@
             <a href="/docs/swo_swv.html" class="sidebar-link ">SWO/SWV</a>
             </li>
           <li class="sidebar-item level-1">
+            <a href="/docs/segger_rtt_sv.html" class="sidebar-link ">SEGGER RTT and SystemView</a>
+            </li>
+          <li class="sidebar-item level-1">
             <a href="/docs/memory_attributes.html" class="sidebar-link ">Memory transfer attributes</a>
             </li>
           <li class="sidebar-item level-1">
@@ -300,12 +303,11 @@ rather than board IDs.
 
 <h2 id="moving-forward">Moving forward</h2>
 
-<p>Version 2.1 of the <a href="https://arm-software.github.io/CMSIS_5/DAP/html/index.html">CMSIS-DAP</a> specification adds support for new <a href="https://arm-software.github.io/CMSIS_5/DAP/html/group__DAP__Info.html">DAP_Info</a> selectors that identify the board and target. The values returned by these selectors are required to match board and target identifiers in CMSIS-Packs.</p>
+<p>Version 2.1 of the <a href="https://arm-software.github.io/CMSIS-DAP/latest/">CMSIS-DAP</a> specification adds support for new <a href="https://arm-software.github.io/CMSIS-DAP/latest/group__DAP__Info.html">DAP_Info</a> selectors that identify the board and target. The values returned by these selectors are required to match board and target identifiers in CMSIS-Packs.</p>
 
 <p>PyOCD supports the new CMSIS-DAP v2.1 info selectors and will use them in preference to a board ID if available. This works with any debug probe firmware compatible with CMSIS-DAP. Thus, any new CMSIS-DAP firmware projects should support v2.1 and the new DAP_Info selectors rather than implementing board IDs.</p>
 
 <p>The DAPLink open source CMSIS-DAP firmware has support for the v2.1 identifiers. We recommend using these identifiers rather than a board ID for any new DAPLink based firmware.</p>
-
 
 
                 </div>

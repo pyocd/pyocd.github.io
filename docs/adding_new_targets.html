@@ -130,6 +130,9 @@
             <a href="/docs/swo_swv.html" class="sidebar-link ">SWO/SWV</a>
             </li>
           <li class="sidebar-item level-1">
+            <a href="/docs/segger_rtt_sv.html" class="sidebar-link ">SEGGER RTT and SystemView</a>
+            </li>
+          <li class="sidebar-item level-1">
             <a href="/docs/memory_attributes.html" class="sidebar-link ">Memory transfer attributes</a>
             </li>
           <li class="sidebar-item level-1">
@@ -239,12 +242,12 @@ cases you do not need to add a builtin target anymore, and can use pyOCD’s sup
 Device Family Packs.</p>
 
 <p>For background information, review the <a href="/docs/architecture.html">architecture overview</a> document first. The
-<a href="https://arm-software.github.io/CMSIS_5/Pack/html/index.html">CMSIS Pack documentation</a> may also be helpful.</p>
+<a href="https://open-cmsis-pack.github.io/Open-CMSIS-Pack-Spec/main/html/index.html">CMSIS Pack documentation</a> may also be helpful.</p>
 
 <h3 id="device-family-pack-intro">Device Family Pack intro</h3>
 
 <p>The instructions below assume you have a CMSIS Device Family Pack (DFP) available for your target. See the
-<a href="https://www.keil.com/dd2/pack/">list of all publicly available Packs</a> to find and download the DFP for your
+<a href="https://www.keil.arm.com/packs/">list of all publicly available Packs</a> to find and download the DFP for your
 target.</p>
 
 <p>A DFP is simply a zip file with a .pack extension. To extract the contents you can change the extension to
@@ -271,7 +274,7 @@ such as the memory map for the target devices described by the DFP.</p>
   <li>
     <p>Set the <code class="language-plaintext highlighter-rouge">VENDOR</code> class attribute on the <code class="language-plaintext highlighter-rouge">CoreSightTarget</code> subclass. The vendor name must be one
  of the standard values defined by the
- <a href="http://arm-software.github.io/CMSIS_5/Pack/html/pdsc_family_pg.html#DeviceVendorEnum"><code class="language-plaintext highlighter-rouge">DeviceVendorEnum</code></a>
+ <a href="https://open-cmsis-pack.github.io/Open-CMSIS-Pack-Spec/main/html/pdsc_family_pg.html#DeviceVendorEnum"><code class="language-plaintext highlighter-rouge">DeviceVendorEnum</code></a>
  type for CMSIS Packs. (If the vendor is not listed, please contact Arm.)</p>
   </li>
   <li>

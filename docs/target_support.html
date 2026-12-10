@@ -130,6 +130,9 @@
             <a href="/docs/swo_swv.html" class="sidebar-link ">SWO/SWV</a>
             </li>
           <li class="sidebar-item level-1">
+            <a href="/docs/segger_rtt_sv.html" class="sidebar-link ">SEGGER RTT and SystemView</a>
+            </li>
+          <li class="sidebar-item level-1">
             <a href="/docs/memory_attributes.html" class="sidebar-link ">Memory transfer attributes</a>
             </li>
           <li class="sidebar-item level-1">
@@ -240,7 +243,12 @@
 <li class="toc-entry toc-h3"><a href="#built-in">Built-in</a></li>
 <li class="toc-entry toc-h3"><a href="#cmsis-packs">CMSIS-Packs</a>
 <ul>
-<li class="toc-entry toc-h4"><a href="#managed-packs">Managed packs</a></li>
+<li class="toc-entry toc-h4"><a href="#pack-usage-with-cpackget">Pack usage with cpackget</a>
+<ul>
+<li class="toc-entry toc-h5"><a href="#migrating-from-managed-packs">Migrating from managed packs</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h4"><a href="#managed-packs-deprecated-use-cpackget">Managed packs (Deprecated; use cpackget)</a></li>
 <li class="toc-entry toc-h4"><a href="#manual-pack-usage">Manual pack usage</a></li>
 <li class="toc-entry toc-h4"><a href="#cmsis-toolbox-run-and-debug-management">CMSIS-Toolbox Run and Debug Management</a></li>
 </ul>
@@ -289,7 +297,7 @@ able to debug but not program flash. To set the target type use the '--target' a
 
 <h3 id="setting-the-target-type">Setting the target type</h3>
 
-<p>There are two ways to specify the target type.</p>
+<p>There are different ways to specify the target type.</p>
 
 <p>The first is to pass the <code class="language-plaintext highlighter-rouge">--target</code> command line argument to the <code class="language-plaintext highlighter-rouge">pyocd</code> tool and pass the target
 type name. This argument must be passed every time you run <code class="language-plaintext highlighter-rouge">pyocd</code> with a subcommand that connects
@@ -298,6 +306,10 @@ to the target.</p>
 <p>Another method is to set the <code class="language-plaintext highlighter-rouge">target_override</code> session option in a <code class="language-plaintext highlighter-rouge">pyocd.yaml</code> configuration file. The
 <a href="/docs/configuration.html">configuration file documentation</a> describes how to do this for a specific debug
 probe instead of globally.</p>
+
+<p>For CMSIS-Toolbox projects, the target is already specified in the <code class="language-plaintext highlighter-rouge">*.cbuild-run.yml</code> file,
+so there is no need to specify it manually when using the <code class="language-plaintext highlighter-rouge">--cbuild-run</code> command line argument.
+See <a href="#cmsis-toolbox-run-and-debug-management">CMSIS-Toolbox Run and Debug Management</a>.</p>
 
 <h3 id="target-type-auto-detection">Target type auto-detection</h3>
 
@@ -359,12 +371,11 @@ not have support built in. This allows pyOCD to support nearly every Cortex-M MC
 also means that pyOCD can immediately support newly released devices as soon as the silicon vendor
 makes a DFP available.</p>
 
-<p>The <a href="http://www.keil.com/dd2/pack/">CMSIS-Pack list</a> web page is the official list of all available
+<p>The <a href="https://www.keil.arm.com/packs/">CMSIS-Pack list</a> web page is the official list of all available
 packs. You can choose to download individual packs.</p>
 
-<p>There are two methods to use a DFP within pyOCD. First, you can let pyOCD fully manage packs for
-you, where all you have to do is tell it the part number(s) for which you wish to install support.
-Alternatively, you can manually download packs and tell pyOCD which pack files to use.</p>
+<p>You can let pyOCD manage packs by specifying the part numbers for which you wish to install support.
+You can also install packs with cpackget or manually download packs and tell pyOCD which files to use.</p>
 
 <p><em>Note:</em> As with any software release, CMSIS-Packs may be buggy and have incorrect or missing
 information about a device. Sometimes memory regions will be missing, attributes of a memory region
@@ -373,7 +384,55 @@ issue with a pack, you can report the issue on the <a href="https://www.github.c
 site</a> to let other users know about the problem. You
 should also report the issue to the pack vendor so it can be fixed.</p>
 
-<h4 id="managed-packs">Managed packs</h4>
+<h4 id="pack-usage-with-cpackget">Pack usage with cpackget</h4>
+
+<p>pyOCD uses the <a href="https://open-cmsis-pack.github.io/cmsis-toolbox/installation/#cmsis_pack_root"><code class="language-plaintext highlighter-rouge">CMSIS_PACK_ROOT</code></a>
+environment variable to locate installed device family packs (DFPs). If the variable is unset,
+<code class="language-plaintext highlighter-rouge">%LOCALAPPDATA%\Arm\Packs</code> is used on Windows and <code class="language-plaintext highlighter-rouge">${HOME}/.cache/arm/packs</code> is used on Linux and macOS.</p>
+
+<p>Run <code class="language-plaintext highlighter-rouge">pyocd list --targets</code> to check whether support for your target is installed. The <code class="language-plaintext highlighter-rouge">Source</code> column shows <code class="language-plaintext highlighter-rouge">pack</code>
+for targets from CMSIS-Packs and <code class="language-plaintext highlighter-rouge">builtin</code> for built-in targets. If your target is missing, use <code class="language-plaintext highlighter-rouge">cpackget find device</code>
+to search for its corresponding pack, then install it using the full device name from the search results.
+You can get <code class="language-plaintext highlighter-rouge">cpackget</code> as part of <a href="https://open-cmsis-pack.github.io/cmsis-toolbox/installation/">CMSIS-Toolbox</a>
+or <a href="https://github.com/Open-CMSIS-Pack/cpackget#how-to-get-cpackget">download it separately</a>.</p>
+
+<p>Search for <code class="language-plaintext highlighter-rouge">stm32h757</code> to see the matching devices and their packs.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>$ cpackget find device stm32h757
+I: STMicroelectronics::STM32H757AIIx [Keil::STM32H7xx_DFP@4.1.3]
+I: STMicroelectronics::STM32H757BITx [Keil::STM32H7xx_DFP@4.1.3]
+I: STMicroelectronics::STM32H757IITx [Keil::STM32H7xx_DFP@4.1.3]
+I: STMicroelectronics::STM32H757XIHx [Keil::STM32H7xx_DFP@4.1.3]
+I: STMicroelectronics::STM32H757ZIYx [Keil::STM32H7xx_DFP@4.1.3]
+</code></pre></div></div>
+
+<p>Choose a device from the search results and use its full name to install the pack.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>$ cpackget add device stm32h757xihx
+</code></pre></div></div>
+
+<p>If you already know which pack you need, you can install it directly with <code class="language-plaintext highlighter-rouge">cpackget add Vendor::PackName</code>.</p>
+
+<p>The cpackget target index is automatically updated when a pack is installed. If necessary, you can update
+the index manually with <code class="language-plaintext highlighter-rouge">cpackget update-target-index</code>.</p>
+
+<h5 id="migrating-from-managed-packs">Migrating from managed packs</h5>
+
+<p>Run <code class="language-plaintext highlighter-rouge">pyocd pack show</code> to list the packs installed via managed pack system. Reinstall the packs you still need with
+<code class="language-plaintext highlighter-rouge">cpackget add Vendor::PackName@version</code>. You can use <code class="language-plaintext highlighter-rouge">cpackget list</code> to verify which packs are installed with cpackget.</p>
+
+<p><em>Note:</em> If support for a target is installed through both pack systems, the managed pack takes precedence.</p>
+
+<p>After verifying that the required packs are installed with cpackget, you can clear the managed pack cache
+using the following command. This removes <strong>all packs installed with <code class="language-plaintext highlighter-rouge">pyocd pack</code></strong> while keeping the packs
+installed via cpackget.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>$ pyocd pack clean
+</code></pre></div></div>
+
+<p>After clearing the managed pack cache, run <code class="language-plaintext highlighter-rouge">pyocd list --targets</code> to confirm that your targets are still listed.</p>
+
+<h4 id="managed-packs-deprecated-use-cpackget">Managed packs (Deprecated; use cpackget)</h4>
 
 <p>The <code class="language-plaintext highlighter-rouge">pyocd</code> tool’s <code class="language-plaintext highlighter-rouge">pack</code> subcommand provides completely automated management of CMSIS-Packs. It
 allows you to install new device support with a single command line invocation.</p>
@@ -396,7 +455,7 @@ can run this command to install support:</p>
 <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>$ pyocd pack install stm32l073
 </code></pre></div></div>
 
-<p>This will download the index if required, then download the STM32L0xx_DFP pack. The</p>
+<p>This will download the index if required, then download the STM32L0xx_DFP pack.</p>
 
 <p>As another example, to find which pack(s) support the NXP MK26F family, you could run:</p>
 
@@ -421,7 +480,7 @@ and you can immediately begin using the target support with the other <code clas
 <h4 id="manual-pack-usage">Manual pack usage</h4>
 
 <p>If you prefer to manually manage packs, or if the managed pack system cannot access online packs
-from your network, you can download them yourself from the <a href="http://www.keil.com/dd2/pack/">official CMSIS-Pack
+from your network, you can download them yourself from the <a href="https://www.keil.arm.com/packs/">official CMSIS-Pack
 list</a>. The downloaded pack files can be stored wherever you like.
 Typically you would group them in a single common directory. Another good option is to place the
 pack file used with a project in a project-relative location.</p>
@@ -444,7 +503,7 @@ when you run the <code class="language-plaintext highlighter-rouge">pyocd</code>
   <span class="pi">-</span> <span class="s">/Users/admin/CMSIS-Packs/NXP.MKV58F24_DFP.11.0.0.pack</span>
 </code></pre></div></div>
 
-<p>To see the targets provided by a .pack file, run <code class="language-plaintext highlighter-rouge">pyocd list --targets</code> and pass the approprate
+<p>To see the targets provided by a .pack file, run <code class="language-plaintext highlighter-rouge">pyocd list --targets</code> and pass the appropriate
 <code class="language-plaintext highlighter-rouge">--pack</code> option or use a config file, as described above.</p>
 
 <p><em>Note:</em> .pack files are simply zip archives with a different extension. To examine the contents of

@@ -130,6 +130,9 @@
             <a href="/docs/swo_swv.html" class="sidebar-link ">SWO/SWV</a>
             </li>
           <li class="sidebar-item level-1">
+            <a href="/docs/segger_rtt_sv.html" class="sidebar-link ">SEGGER RTT and SystemView</a>
+            </li>
+          <li class="sidebar-item level-1">
             <a href="/docs/memory_attributes.html" class="sidebar-link ">Memory transfer attributes</a>
             </li>
           <li class="sidebar-item level-1">
@@ -252,7 +255,8 @@ sufficiently investigated.)</p>
 dependency in <code class="language-plaintext highlighter-rouge">setup.py</code> (so the vast majority of users benefit from it), pyOCD can run without it
 with minimal loss of functionality. The <code class="language-plaintext highlighter-rouge">pack</code> subcommand is disabled, which removes automatic
 CMSIS-Pack download and management. But you can still use CMSIS-Packs manually with the <code class="language-plaintext highlighter-rouge">--pack</code>
-option, as described in <a href="/docs/target_support.html">Target support</a>.</p>
+option or use automatic discovery through the cpackget target index.
+See <a href="/docs/target_support.html">Target support</a>.</p>
 
 <p>To install pyOCD on such a system, you need to use the <code class="language-plaintext highlighter-rouge">pip install --no-deps</code> option. This will
 install the core pyOCD package only, so all additional requirements must be manually installed.
@@ -284,7 +288,6 @@ platforms. So on almost all platforms, USB is not a real problem.</p>
 <p>If you are using an alternative OS, you may have trouble finding a functional USB library. In this
 case, the options would be to port libusb and/or hidapi to your OS, or even to extend pyOCD with
 support for another USB interface package.</p>
-
 
 
                 </div>
