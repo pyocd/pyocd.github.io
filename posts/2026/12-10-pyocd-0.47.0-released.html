@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- 
+  <link rel="icon" type="image/png" href="/assets/images/favicon.png" />
+ -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"> 
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> 
+  
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,200;0,300;0,400;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-F3w7mX95PdgyTmZZMECAngseQB83DfGTowi0iMjiWaeVhAn4FJkqJByhZMI3AhiU" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="/assets/styles/main.css">
+
+  <title>pyOCD 0.47.0 released &mdash; pyOCD</title>
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2RKCB4KZ7S"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-2RKCB4KZ7S');
+  </script>
+</head>
+
+  <body id="top">
+    <div class="full-view-height d-flex flex-column">
+      <div class="flex-shrink-0">
+        <nav class="navbar navbar-expand-md navbar-dark py-1">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/">
+      <img src="/assets/pyocd_logo_white.svg" height="42" width="auto" alt=""></img>
+    </a>
+    <a class="navbar-brand color-secondary" href="/">
+      <span class="display-lg project-name">pyOCD</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navbarCollapse">
+      <ul class="navbar-nav">
+        
+        
+        <li class="nav-item mr-auto mx-1">
+          <a class="nav-link" href="/docs/">Documentation</a>
+        </li>
+        
+        <li class="nav-item mr-auto mx-1">
+          <a class="nav-link" href="/posts/">Posts</a>
+        </li>
+        
+        <li class="nav-item mr-auto mx-1">
+          <a class="nav-link" href="https://github.com/pyocd/pyOCD"><i class="bi bi-github"></i></a>
+        </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+      </div>
+      <div class="container flex-grow-1">
+        <div class="row">
+          <main role="main" class="content-scroll p-3 p-md-4">
+            <p>&larr; <a href="/posts/">View all posts</a></p>
+
+<h1><a href="/posts/2026/12-10-pyocd-0.47.0-released.html">pyOCD 0.47.0 released</a></h1>
+
+<div class="post-header">
+<p class="text-muted border-bottom">
+  <strong>Dec 10, 2026</strong>
+  <br/>Teo Mahnic
+  
+</p>
+</div>
+
+<p>pyOCD v0.47.0 has been released and is available from PyPI. This version includes several improvements and bug fixes.
+Highlights include CMSIS-Pack support through <code class="language-plaintext highlighter-rouge">cpackget</code>, Arm Cortex-M42 support, and consistent log prefixes in
+<code class="language-plaintext highlighter-rouge">gdbserver</code> and <code class="language-plaintext highlighter-rouge">run</code> subcommands. The complete list of changes is provided below.</p>
+
+<p>To upgrade pyOCD, just run <code class="language-plaintext highlighter-rouge">pip</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>pip install --upgrade pyocd
+</code></pre></div></div>
+
+<p>This release adds support for CMSIS-Packs managed by <code class="language-plaintext highlighter-rouge">cpackget</code>. Its installed target
+index lists the devices supported by those packs. pyOCD reads the index to discover
+available targets, which you can view with <code class="language-plaintext highlighter-rouge">pyocd list --targets</code>. The <code class="language-plaintext highlighter-rouge">pyocd pack</code>
+subcommand is deprecated. If you already use it, the migration guide explains how to
+move your existing pack setup to <code class="language-plaintext highlighter-rouge">cpackget</code>. <a href="https://pyocd.io/docs/target_support.html#migrating-from-managed-packs">Migrating from managed packs</a>.</p>
+
+<p>The <code class="language-plaintext highlighter-rouge">pyocd rtt</code> subcommand is also deprecated. Use <code class="language-plaintext highlighter-rouge">pyocd run</code> to route Segger RTT channels
+to the console, files, or TCP servers. The migration guide shows how to adapt your existing
+commands and configuration. <a href="https://pyocd.io/docs/segger_rtt_sv.html#migrating-from-pyocd-rtt-to-run-subcommand">Migrating from <code class="language-plaintext highlighter-rouge">pyocd rtt</code> to <code class="language-plaintext highlighter-rouge">pyocd run</code></a>.</p>
+
+<p>Alongside CoreSight support for Arm Cortex-M42 (China Star-MC3), this release improves
+probe diagnostics. <code class="language-plaintext highlighter-rouge">pyocd info</code> now shows debug probe details even when no target is
+connected, so you can verify that pyOCD detects the probe before troubleshooting the
+target connection. STLink also uses the selected debug protocol, allowing JTAG connections.</p>
+
+<p>Debug sequences now execute <code class="language-plaintext highlighter-rouge">BufferRead</code> and <code class="language-plaintext highlighter-rouge">BufferWrite</code> faster. pyOCD also selects
+the Python interpreter for <code class="language-plaintext highlighter-rouge">RunPythonScript</code> more reliably.</p>
+
+<p>The <code class="language-plaintext highlighter-rouge">gdbserver</code> and <code class="language-plaintext highlighter-rouge">run</code> subcommands now use consistent log prefixes so you can tell
+which core, GDB client, or RTT channel a message refers to. The GDB server also handles
+client disconnects without reporting spurious socket errors.</p>
+
+<p>For <code class="language-plaintext highlighter-rouge">cbuild-run</code> targets using RTT and SystemView, relative file paths now resolve from
+the directory containing <code class="language-plaintext highlighter-rouge">*.cbuild-run.yml</code>, regardless of where you launch pyOCD.
+RTT also honors the <code class="language-plaintext highlighter-rouge">file-in</code> and <code class="language-plaintext highlighter-rouge">file-out</code> settings in that file.</p>
+
+<p>Thanks again to all the contributors who helped make this release possible! ❤️</p>
+
+<p><a href="https://github.com/pyocd/pyOCD/releases/tag/v0.47.0">v0.47.0 on GitHub</a> <br />
+<a href="https://pypi.org/project/pyocd/0.47.0">v0.47.0 on PyPI</a></p>
+
+<hr />
+
+<h2 id="new-features">New Features</h2>
+<ul>
+  <li>Target:
+    <ul>
+      <li>Add support for CMSIS-Pack management using <a href="https://open-cmsis-pack.github.io/cmsis-toolbox/build-tools/#cpackget-invocation"><code class="language-plaintext highlighter-rouge">cpackget</code></a>, enabling target support based on the <a href="https://open-cmsis-pack.github.io/cmsis-toolbox/build-tools/#installed-target-index">installed target index</a></li>
+    </ul>
+  </li>
+  <li>Coresight:
+    <ul>
+      <li>Add support for Arm Cortex-M42 (China Star-MC3)</li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="deprecated-subcommands">Deprecated Subcommands</h2>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">pack</code> subcommand for CMSIS pack management is being deprecated in favor of using <code class="language-plaintext highlighter-rouge">cpackget</code> as CMSIS pack manager for better alignment with the CMSIS ecosystem. See <a href="https://pyocd.io/docs/target_support.html#migrating-from-managed-packs">migration guide</a>.</li>
+  <li><code class="language-plaintext highlighter-rouge">rtt</code> subcommand for streaming Segger RTT is being deprecated in favor of using the more advanced <code class="language-plaintext highlighter-rouge">run</code> subcommand. See <a href="https://pyocd.io/docs/segger_rtt_sv.html#migrating-from-pyocd-rtt-to-run-subcommand">migration guide</a>.</li>
+</ul>
+
+<h2 id="improvements">Improvements</h2>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">info</code> subcommand:
+    <ul>
+      <li>Show debug probe information even if target is not connected</li>
+    </ul>
+  </li>
+  <li>Logging:
+    <ul>
+      <li>Unify log messages across <code class="language-plaintext highlighter-rouge">gdbserver</code> and <code class="language-plaintext highlighter-rouge">run</code> subcommands. Use prefixes to identify the core, GDB client, or RTT channel</li>
+      <li>Automatically reduce logging verbosity during target discovery for <code class="language-plaintext highlighter-rouge">cbuild-run</code> targets. User configurations can override this behavior</li>
+    </ul>
+  </li>
+  <li>Debug Sequences:
+    <ul>
+      <li>Improve reliability of Python interpreter selection for <code class="language-plaintext highlighter-rouge">RunPythonScript</code> debug access function</li>
+      <li>Improve debug sequence <code class="language-plaintext highlighter-rouge">BufferRead</code> and <code class="language-plaintext highlighter-rouge">BufferWrite</code> performance</li>
+    </ul>
+  </li>
+  <li>Probe:
+    <ul>
+      <li>Update JLink driver version (@ericLemanissier)</li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="fixes">Fixes</h2>
+<ul>
+  <li>GDB Server:
+    <ul>
+      <li>Fix spurious socket errors on client disconnect</li>
+      <li>Shut down the affected GDB server when background target monitoring encounters an unexpected error</li>
+    </ul>
+  </li>
+  <li>RTT:
+    <ul>
+      <li>Resolve relative RTT and SystemView recording file paths against the <code class="language-plaintext highlighter-rouge">*.cbuild-run.yml</code> file location</li>
+      <li>Honor the <code class="language-plaintext highlighter-rouge">file-in</code> and <code class="language-plaintext highlighter-rouge">file-out</code> settings in <code class="language-plaintext highlighter-rouge">*.cbuild-run.yml</code></li>
+      <li>Keep other RTT channels working when SystemView configuration is unavailable</li>
+      <li>Reduce repeated warnings on failures in <code class="language-plaintext highlighter-rouge">gdbserver</code> and <code class="language-plaintext highlighter-rouge">run</code> subcommands</li>
+    </ul>
+  </li>
+  <li>DAP access interface:
+    <ul>
+      <li>Fix probe lock not being released when exceptions occur</li>
+    </ul>
+  </li>
+  <li>STLink:
+    <ul>
+      <li>Fix debug protocol selection to support JTAG (previously protocol was hardcoded to SWD)</li>
+      <li>Fix debug messages for unreadable id files (@kayaal34)</li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="targets">Targets</h2>
+<ul>
+  <li>Fix reprogramming of locked <code class="language-plaintext highlighter-rouge">nrf54l</code> devices (@jsiverskog)</li>
+</ul>
+
+<p><strong>Full Changelog</strong>: <a href="https://github.com/pyocd/pyOCD/compare/v0.46.1...v0.47.0">v0.46.1…v0.47.0</a></p>
+
+
+          </main>
+        </div>
+      </div>
+    
+      <div class="flex-shrink-0">
+        <footer class="pyocd-footer p-0 mt-3">
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 pt-4">
+    <div class="col-3">
+      <p class="small">
+          Copyright &copy; 2021-2026 PyOCD Authors.
+      </p>
+      <p class="small">
+        Site and docs are <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.<br/>
+        Project code is <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>.
+      </p>
+    </div>
+    <div class="col-3">  <!-- mt-3 mb-3 mx-4 -->
+      <h5>Links</h5>
+      <ul class="list-unstyled">
+        <li>
+          <a href="/docs/">Documentation</a>
+        </li>
+        <li>
+          <a href="/posts/">Posts</a>
+        </li>
+        <li>
+          <a href="https://github.com/pyocd/pyOCD/blob/main/CONTRIBUTING.md">Contributing</a>
+        </li>
+        <li>
+          <a href="https://github.com/pyocd/.github/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a>
+        </li>
+        <li>
+          <a href="https://github.com/pyocd/">GitHub</a>
+        </li>
+      </ul>
+    </div>
+    <div class="col-3">
+      <h5>Projects</h5>
+      <ul class="list-unstyled">
+        <li>
+          <a href="https://github.com/pyocd/pyOCD">pyOCD</a>
+        </li>
+        <li>
+          <a href="https://github.com/pyocd/cmsis-pack-manager">cmsis-pack-manager</a>
+        </li>
+        <li>
+          <a href="https://github.com/pyocd/FlashAlgo">FlashAlgo</a>
+        </li>
+      </ul>
+    </div>
+    <div class="col-3">
+      <h5>Community</h5>
+      <ul class="list-unstyled">
+        <li>
+          <a href="https://github.com/pyocd/pyOCD/issues">Issues</a>
+        </li>
+        <li>
+          <a href="https://github.com/pyocd/pyOCD/discussions">Discussions</a>
+        </li>
+        <li>
+          <a href="https://join.slack.com/t/pyocd/shared_invite/zt-zqjv6zr5-ZfGAXl_mFCGGmFlB_8riHA">Slack</a>
+        </li>
+        <li>
+          <a href="https://groups.google.com/g/pyocd">Mailing list</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-/bQdsTh/da6pkI1MST/rWKFNjaCP5gBSY4sEBT38Q/9RBh9AH40zEOg7Hlq2THRZ" crossorigin="anonymous"></script>
+<script src="/assets/javascript/jquery-3.6.0.slim.min.js"></script>
+<!-- 
+<script type="text/javascript" src="/assets/javascript/index.js"></script>
+ -->
+
+  </body>
+</html>
